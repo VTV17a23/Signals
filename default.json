@@ -1,0 +1,17 @@
+{
+  "source": "bitunix",
+  "symbol": "BTCUSDT",
+  "timeframes": ["15m", "1h", "4h"],
+  "limit": 200,
+  "kline_type": "LAST_PRICE",
+  "timeframe_weights": {
+    "1m": 0.6,
+    "5m": 0.8,
+    "15m": 1.0,
+    "30m": 1.1,
+    "1h": 1.3,
+    "2h": 1.45,
+    "4h": 1.6,
+    "1d": 2.0
+  }
+}

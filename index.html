@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CryptoSignal Lab</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CS</div>
+          <div>
+            <h1>CryptoSignal Lab</h1>
+            <p id="statusLine">Bitunix Futures</p>
+          </div>
+        </div>
+        <div class="topbar-meta">
+          <span id="sourceBadge" class="source-badge">bitunix</span>
+          <span id="clockText" class="clock-text"></span>
+        </div>
+      </header>
+
+      <main class="app-layout">
+        <aside class="control-panel" aria-label="Параметры анализа">
+          <form id="analysisForm" class="control-form">
+            <label class="field">
+              <span>Символ</span>
+              <input id="symbolInput" name="symbol" list="symbolList" value="BTCUSDT" autocomplete="off" />
+              <datalist id="symbolList">
+                <option value="BTCUSDT"></option>
+                <option value="ETHUSDT"></option>
+                <option value="SOLUSDT"></option>
+                <option value="XRPUSDT"></option>
+                <option value="BNBUSDT"></option>
+              </datalist>
+            </label>
+
+            <label class="field">
+              <span>Источник</span>
+              <select id="sourceSelect" name="source">
+                <option value="bitunix">Bitunix Futures</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Цена</span>
+              <select id="klineTypeSelect" name="kline_type">
+                <option value="LAST_PRICE">Last price</option>
+                <option value="MARK_PRICE">Mark price</option>
+              </select>
+            </label>
+
+            <fieldset class="timeframe-field">
+              <legend>Таймфреймы</legend>
+              <div class="timeframe-grid" id="timeframeGrid">
+                <label><input type="checkbox" value="5m" /> <span>5m</span></label>
+                <label><input type="checkbox" value="15m" checked /> <span>15m</span></label>
+                <label><input type="checkbox" value="30m" /> <span>30m</span></label>
+                <label><input type="checkbox" value="1h" checked /> <span>1h</span></label>
+                <label><input type="checkbox" value="2h" /> <span>2h</span></label>
+                <label><input type="checkbox" value="4h" checked /> <span>4h</span></label>
+                <label><input type="checkbox" value="1d" /> <span>1d</span></label>
+              </div>
+            </fieldset>
+
+            <label class="field">
+              <span>Свечи</span>
+              <input id="limitInput" type="number" min="60" max="200" value="200" />
+            </label>
+
+            <div class="switch-row">
+              <label class="switch">
+                <input id="sampleToggle" type="checkbox" />
+                <span></span>
+                <b>Sample</b>
+              </label>
+              <label class="switch">
+                <input id="fallbackToggle" type="checkbox" checked />
+                <span></span>
+                <b>Fallback</b>
+              </label>
+            </div>
+
+            <button id="analyzeButton" class="primary-button" type="submit">
+              <span class="button-icon" aria-hidden="true">↻</span>
+              <span>Анализ</span>
+            </button>
+          </form>
+        </aside>
+
+        <section class="workspace">
+          <section class="summary-band" aria-label="Итог анализа">
+            <div class="summary-main">
+              <div>
+                <span class="eyebrow">Итог</span>
+                <h2 id="recommendationText">Загрузка</h2>
+                <p id="summaryMeta">BTCUSDT · 15m / 1h / 4h</p>
+              </div>
+              <div id="probabilityGauge" class="probability-gauge" aria-label="Вероятности">
+                <div>
+                  <strong id="mainProbability">0%</strong>
+                  <span id="confidenceText">0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="probability-strip">
+              <div class="probability-row long">
+                <span>LONG</span>
+                <div><i id="longBar"></i></div>
+                <b id="longValue">0%</b>
+              </div>
+              <div class="probability-row short">
+                <span>SHORT</span>
+                <div><i id="shortBar"></i></div>
+                <b id="shortValue">0%</b>
+              </div>
+              <div class="probability-row neutral">
+                <span>NEUTRAL</span>
+                <div><i id="neutralBar"></i></div>
+                <b id="neutralValue">0%</b>
+              </div>
+            </div>
+          </section>
+
+          <section class="timeframe-section" aria-label="Таймфреймы">
+            <div class="section-heading">
+              <h2>Таймфреймы</h2>
+              <span id="lastUpdateText"></span>
+            </div>
+            <div id="timeframeCards" class="timeframe-cards"></div>
+          </section>
+
+          <section class="details-grid">
+            <section class="detail-panel evidence-panel" aria-label="Факторы">
+              <div class="section-heading">
+                <h2>Факторы</h2>
+                <span id="selectedTimeframeText"></span>
+              </div>
+              <div id="evidenceList" class="evidence-list"></div>
+            </section>
+
+            <section class="detail-panel indicator-panel" aria-label="Индикаторы">
+              <div class="section-heading">
+                <h2>Индикаторы</h2>
+                <span id="lastPriceText"></span>
+              </div>
+              <div class="table-shell">
+                <table>
+                  <tbody id="indicatorTable"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

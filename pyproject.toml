@@ -1,0 +1,13 @@
+[project]
+name = "cryptosignal-lab"
+version = "0.1.0"
+description = "Local crypto futures technical-analysis and scoring engine."
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+cryptosignal-lab = "cryptosignal_lab.cli:main"
+cryptosignal-lab-web = "cryptosignal_lab.web:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

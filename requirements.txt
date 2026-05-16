@@ -1,0 +1,2 @@
+# MVP has no hard third-party dependencies.
+# Later we can add ccxt, pandas, FastAPI, plotly, or ta-lib/pandas-ta here.
